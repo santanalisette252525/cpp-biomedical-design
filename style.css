@@ -1,0 +1,38 @@
+/* Bare-bones styling. Replace or expand these rules with your own design. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #111;
+  background: #fff;
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  padding: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+section {
+  padding: 1rem 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Add your colors, layout, fonts, spacing, and responsive styles here. */

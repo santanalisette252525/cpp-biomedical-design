@@ -1,161 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Biomedical Design at Cal Poly Pomona.">
-  <title>CPP Biomedical Design</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Biomedical Design at Cal Poly Pomona.">
+<title>Biomedical Design | Cal Poly Pomona</title>
+<!--
+  IMAGE GUIDE: Create an assets folder in your GitHub repository. Upload your
+  own images using the filenames in the data-image attributes below.
+  The placeholders automatically disappear when the images load.
+  You can change any filename, alt text, or section directly in this file.
+  For posters, keep the "contain" class so the full graphic stays visible.
+-->
+<style>
+:root {
+  --dark:#0c3b2c; --forest:#165337; --green:#26754a; --mint:#dcefe1;
+  --light:#f0f7ef; --white:#fff; --ink:#182b21; --muted:#52695a;
+  --line:#d8e6db; --content:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.055em;line-height:1.08;font-weight:720}
+h1{font-size:clamp(2.6rem,4.8vw,4.65rem);overflow-wrap:anywhere}
+h2{font-size:clamp(2rem,4vw,3.45rem)}
+h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.025em}
+p{font-size:1.04rem}
+.container{width:min(var(--content),90%);margin:auto}
+.eyebrow{font-size:.78rem;color:var(--green);font-weight:750;letter-spacing:.11em;text-transform:uppercase;margin:0 0 .85rem}
+.muted{color:var(--muted)}
+.section{padding:clamp(3.7rem,7vw,6.6rem) 0}
+.section-intro{max-width:640px;margin-top:1rem;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid #77bd85;outline-offset:4px}
+
+/* Header and clear, modern buttons */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;min-height:80px;align-items:center;justify-content:space-between;gap:1.25rem}
+.brand{display:flex;align-items:center;gap:.8rem;font-weight:750;text-decoration:none;line-height:1.12;white-space:nowrap}
+.brand-mark{width:45px;height:45px;display:grid;place-items:center;background:var(--mint);border:1px solid var(--line);border-radius:11px;font-size:.95rem;color:var(--forest);overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand small{display:block;color:var(--muted);font-size:.69rem;font-weight:550;margin-top:.25rem}
+nav{display:flex;align-items:center;gap:.4rem}
+nav a,.nav-toggle{font:inherit;font-size:.88rem;font-weight:650;text-decoration:none;padding:.62rem .9rem;border:1px solid transparent;border-radius:7px;color:var(--forest);white-space:nowrap;transition:.18s}
+nav a{background:var(--light)}
+nav a:hover,.nav-toggle:hover{background:var(--mint);border-color:var(--line)}
+nav a.nav-contact{color:#fff;background:var(--forest);border-color:var(--forest);padding-inline:1rem}
+nav a.nav-contact:hover{background:var(--dark)}
+.nav-toggle{display:none;background:var(--light);border-color:var(--line);cursor:pointer}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.3rem;border:1px solid var(--forest);border-radius:8px;background:var(--forest);color:#fff;text-decoration:none;font-size:.94rem;font-weight:700;line-height:1.2;transition:background-color .18s,transform .18s,box-shadow .18s}
+.button:hover{background:var(--dark);box-shadow:0 4px 12px #0c3b2c1a;transform:translateY(-1px)}
+.button:active{transform:translateY(1px)}
+.button-secondary{background:transparent;color:var(--forest);border-color:#b5cdb9}
+.button-secondary:hover{background:var(--mint);color:var(--dark)}
+.button-light{background:var(--mint);border-color:var(--mint);color:var(--forest)}
+.button-light:hover{background:#c7e5ce;color:var(--dark)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+
+/* Photo/graphic slots — replace with your real assets */
+.photo-slot{position:relative;display:grid;place-items:center;overflow:hidden;border:1px dashed #9dbba4;border-radius:12px;isolation:isolate;background:linear-gradient(135deg,#edf7ed,#dceee0);color:#426a4d;min-width:0;aspect-ratio:16/10}
+.photo-slot .placeholder{display:grid;justify-items:center;text-align:center;padding:1rem;gap:.35rem;font-size:.85rem;font-weight:650;max-width:90%}
+.photo-slot .placeholder small{font-size:.72rem;font-weight:500;color:#617f67;overflow-wrap:anywhere}
+.picture-icon{display:block;border:1.5px solid currentColor;border-radius:4px;width:30px;height:23px;position:relative;opacity:.85;overflow:hidden}
+.picture-icon::before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;right:5px;top:4px}
+.picture-icon::after{content:"";position:absolute;left:3px;bottom:-7px;width:18px;height:18px;border:1.5px solid currentColor;transform:rotate(45deg)}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-slot.contain img{object-fit:contain;background:#fff}
+.photo-slot.has-image{border:1px solid var(--line)}
+.photo-slot.has-image .placeholder{visibility:hidden}
+.photo-wide{aspect-ratio:16/9}
+.photo-square{aspect-ratio:1}
+.photo-portrait{aspect-ratio:4/5}
+.photo-logo{aspect-ratio:2.5/1;border-radius:8px}
+.photo-logo .picture-icon{display:none}
+.photo-logo .placeholder{font-size:.8rem}
+.photo-logo .placeholder small{font-size:.69rem}
+
+/* Hero */
+.hero{background:linear-gradient(115deg,#f8faf7 5%,#e8f4e9 100%);border-bottom:1px solid var(--line);padding:clamp(3.8rem,7vw,6rem) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5.2rem)}
+.hero h1{color:var(--dark)}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero-copy{color:var(--muted);font-size:1.12rem;margin-top:1.3rem;max-width:550px}
+.hero .photo-slot{aspect-ratio:4/3;border-radius:18px;box-shadow:0 10px 35px #153e2910}
+.hero-graphic{position:relative}
+.hero-graphic .photo-slot + .photo-slot{margin-top:.75rem;aspect-ratio:4/1;border-radius:10px}
+.mission{background:var(--forest);color:#fff}
+.mission-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.65rem}
+.mission strong{font-size:clamp(1.2rem,2.4vw,1.75rem);letter-spacing:-.025em}
+.mission p{color:#d9eddb;font-size:.94rem}
+
+/* About, team, projects */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.about-copy p:not(.eyebrow){margin-top:1.2rem;color:var(--muted)}
+.projects{background:var(--light)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+.section-head .section-intro{max-width:400px;margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.project-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.project-card .photo-slot{border-radius:0;aspect-ratio:4/3;border-width:0 0 1px}
+.project-body{padding:1.5rem}
+.project-body .eyebrow{font-size:.73rem;margin-bottom:.6rem;letter-spacing:.08em}
+.project-body p{margin: .85rem 0;color:var(--muted);font-size:.98rem}
+.project-details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.85rem}
+.project-details summary{display:block;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--forest)}
+.project-details summary::after{content:"+";float:right;font-size:1.1rem;font-weight:500}
+.project-details[open] summary::after{content:"−"}
+.project-details p{margin-bottom:0}
+.project-note{font-size:.86rem;color:var(--muted);margin-top:1.3rem}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:.9rem;margin-top:2rem}
+.gallery-grid .photo-slot{aspect-ratio:4/3}
+.team{border-top:1px solid var(--line)}
+.team-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;margin-top:2rem;align-items:start}
+.team-layout .photo-wide{aspect-ratio:4/3}
+.headshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.headshots .photo-slot{aspect-ratio:1.15/1}
+.photo-caption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.events{background:var(--light)}
+.poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.poster-card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.poster-card .photo-slot{border-radius:0;border-width:0 0 1px}
+.poster-card h3{padding:1rem 1.25rem 1.3rem}
+.sponsors{background:var(--dark);color:#fff}
+.sponsors .eyebrow{color:#a7d8af}
+.sponsors .section-intro{color:#d0e4d5}
+.sponsors .split{align-items:start}
+.sponsors .photo-slot{background:#e2f0e2;color:#426a4d;border-color:#abd0b1;aspect-ratio:4/5;max-width:420px;width:100%;justify-self:end}
+.support-list{list-style:none;margin:1.35rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.support-list li{background:#16533b;border:1px solid #397459;padding:.65rem .8rem;border-radius:7px;font-size:.9rem;color:#e3f2e5}
+.logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.partners-title{margin-top:3rem;color:#e2f2e3;font-size:1.1rem;font-weight:650}
+.contact{background:#e6f3e7;text-align:center}
+.contact .section-intro{margin:1rem auto 0}
+.contact .actions{justify-content:center}
+footer{background:#fff;border-top:1px solid var(--line);padding:2rem 0;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.footer-inner p,.footer-inner a{font-size:.9rem}
+.footer-inner a{font-weight:650;text-decoration:none;color:var(--forest)}
+
+@media(max-width:1030px){
+  .nav-toggle{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;padding:1rem 5%;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:.5rem}
+  nav.is-open{display:flex}
+  nav a{padding:.8rem 1rem}
+  .hero-grid,.split{gap:2rem}
+  .project-body{padding:1.15rem}
+}
+@media(max-width:720px){
+  .nav-inner{min-height:70px}
+  .hero-grid,.split,.team-layout{grid-template-columns:1fr}
+  .hero{padding:3.5rem 0}
+  .mission-inner,.section-head{display:block}
+  .mission p,.section-head .section-intro{margin-top:.65rem}
+  .project-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .photo-slot:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .poster-grid{grid-template-columns:1fr 1fr;gap:.75rem}
+  .poster-card:last-child{grid-column:1/-1;max-width:calc(50% - .375rem)}
+  .logo-grid{grid-template-columns:1fr 1fr}
+  .sponsors .photo-slot{justify-self:start}
+  .support-list{grid-template-columns:1fr}
+  .footer-inner{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .brand{font-size:.92rem;gap:.5rem}
+  .brand-mark{width:38px;height:38px}
+  .hero .actions{display:grid}
+  .poster-grid{grid-template-columns:1fr}
+  .poster-card:last-child{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <a class="brand" href="#home">
-        <!-- Replace this text with your club logo whenever ready. -->
-        <span class="brand-mark">BD</span>
-        <span>Biomedical Design<small>Cal Poly Pomona</small></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">Menu</button>
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#team">Team</a>
-        <a href="#events">Events</a>
-        <a href="#sponsors">Sponsors</a>
-        <a href="#contact" class="nav-contact">Get involved</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-content">
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark" data-image="assets/club-logo.png" data-alt="Biomedical Design club logo"><span class="placeholder">BD</span></span>
+      <span>Biomedical Design<small>Cal Poly Pomona</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#events">Events</a><a href="#sponsors">Sponsors</a><a href="#contact" class="nav-contact">Get involved</a>
+    </nav>
+  </div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
         <p class="eyebrow">Cal Poly Pomona · Biomedical Design</p>
-        <h1>Engineering for<br>a healthier <em>future.</em></h1>
-        <p class="hero-copy">An interdisciplinary, student-led organization exploring unmet healthcare needs through research, engineering and hands-on design.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore our projects</a>
-          <a class="button button-secondary" href="#sponsors">Partner with us</a>
-        </div>
+        <h1>Empower interdisciplinary <em>innovation.</em></h1>
+        <p class="hero-copy">An interdisciplinary, student-led organization addressing unmet healthcare needs through research, engineering and hands-on design.</p>
+        <div class="actions"><a href="#projects" class="button">Explore our projects</a><a href="#sponsors" class="button button-secondary">Partner with us</a></div>
       </div>
-      <!-- No generated images. Add your own original team photo here later. -->
-    </section>
-    <section class="section about" id="about">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">About us</p>
-          <h2>Where engineering meets healthcare.</h2>
-        </div>
-        <div>
-          <p>We bring students from different disciplines together to develop biomedical engineering concepts, conduct technical design reviews and build prototypes.</p>
-          <!-- Add your mission statement and founding story here. -->
-        </div>
+      <div class="hero-graphic">
+        <div class="photo-slot" data-image="assets/hero-team.jpg" data-alt="Biomedical Design team photograph"><span class="placeholder"><span class="picture-icon"></span>Homepage team photo<small>hero-team.jpg</small></span></div>
+        <div class="photo-slot contain" data-image="assets/hero-graphic.png" data-alt="Biomedical Design custom graphic"><span class="placeholder">Your custom banner or graphic<small>hero-graphic.png</small></span></div>
       </div>
-    </section>
-    <section class="section projects" id="projects">
-      <div class="container">
-        <p class="eyebrow">Our projects</p>
-        <h2>Three teams.<br>One shared mission.</h2>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-top">Wearable Devices</div>
-            <div class="project-body">
-              <h3>Inflatable Fall Protection Vest</h3>
-              <p>Exploring wearable fall detection and protection.</p>
-              <!-- Add your own project image and updates. -->
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-top">Medical Robotics</div>
-            <div class="project-body">
-              <h3>LVAD Driveline Anchor &amp; Monitoring</h3>
-              <p>Exploring driveline stabilization and monitoring.</p>
-              <!-- Add your own project image and updates. -->
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-top">Assistive Technology</div>
-            <div class="project-body">
-              <h3>Pressure Injury Prevention Cushion</h3>
-              <p>Exploring pressure monitoring and adaptive support.</p>
-              <!-- Add your own project image and updates. -->
-            </div>
-          </article>
-        </div>
-        <p class="project-note">Student engineering concepts in development.</p>
-      </div>
-    </section>
-    <section class="section" id="team">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Our team</p>
-          <h2>Built by students.</h2>
-        </div>
-        <div>
-          <p>Our executive board, technical leads and members work across disciplines.</p>
-          <p class="muted">Leadership information coming soon.</p>
-          <!-- Add names, roles, and headshots here. -->
-        </div>
-      </div>
-    </section>
-    <section class="section events" id="events">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Events</p>
-          <h2>Beyond our projects.</h2>
-        </div>
-        <div>
-          <ul class="event-list">
-            <li>Technical workshops</li>
-            <li>Industry networking</li>
-            <li>Guest speakers &amp; professional development</li>
-          </ul>
-          <!-- Add upcoming dates and meeting details here. -->
-        </div>
-      </div>
-    </section>
-    <section class="section sponsors" id="sponsors">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Corporate partnerships</p>
-          <h2>Support student innovation.</h2>
-        </div>
-        <div>
-          <p>Support our teams through financial contributions, materials, electronic components, equipment, software or manufacturing services.</p>
-          <a class="button button-light" href="#contact">Get in touch</a>
-          <!-- Add your finalized sponsorship tiers and packet here. -->
-        </div>
-      </div>
-    </section>
-    <section class="section contact" id="contact">
-      <div class="container">
-        <p class="eyebrow">Get involved</p>
-        <h2>Build with us.</h2>
-        <p>Learn more about student organizations and getting involved at Cal Poly Pomona.</p>
-        <a class="button button-dark" href="https://mybar.cpp.edu/">Visit myBAR</a>
-        <!-- Replace or supplement with your official club membership form and email. -->
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container footer-inner">
-      <p><strong>Biomedical Design</strong><br>Cal Poly Pomona</p>
-      <a href="#home">Back to top</a>
     </div>
-  </footer>
-  <script>
-    const menu = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('#navigation');
-    menu.addEventListener('click', () => {
-      const open = menu.getAttribute('aria-expanded') === 'true';
-      menu.setAttribute('aria-expanded', String(!open));
-      menu.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
-      nav.classList.toggle('is-open', !open);
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      menu.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-label', 'Open navigation');
-      nav.classList.remove('is-open');
-    }));
-  </script>
+  </section>
+  <section class="mission"><div class="container mission-inner"><strong>Three teams. One shared mission.</strong><p>Research · Design · Prototype</p></div></section>
+  <section class="section about" id="about">
+    <div class="container split">
+      <div class="about-copy"><p class="eyebrow">About us</p><h2>Where engineering meets healthcare.</h2><p>We bring students from different disciplines together to develop biomedical engineering concepts, conduct technical design reviews, and build prototypes.</p><p>Our goal is to address real healthcare needs while helping students develop practical skills and connect with industry professionals.</p></div>
+      <div class="photo-slot photo-wide" data-image="assets/about-team.jpg" data-alt="Biomedical Design members collaborating"><span class="placeholder"><span class="picture-icon"></span>Club photo or design review<small>about-team.jpg</small></span></div>
+    </div>
+  </section>
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Our projects</p><h2>Student-led<br>medical innovation.</h2></div><p class="section-intro">Explore the concepts our three technical teams are developing.</p></div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="photo-slot contain" data-image="assets/wearables.png" data-alt="Wearable Devices project rendering"><span class="placeholder"><span class="picture-icon"></span>Project rendering or photo<small>wearables.png</small></span></div>
+          <div class="project-body"><p class="eyebrow">Wearable Devices</p><h3>Inflatable Fall Protection Vest</h3><p>Exploring wearable fall detection and protection.</p><details class="project-details"><summary>Project focus</summary><p>Fall detection, protective deployment, wearable integration and prototype testing.</p></details></div>
+        </article>
+        <article class="project-card">
+          <div class="photo-slot contain" data-image="assets/robotics.png" data-alt="Medical Robotics project rendering"><span class="placeholder"><span class="picture-icon"></span>Project rendering or photo<small>robotics.png</small></span></div>
+          <div class="project-body"><p class="eyebrow">Medical Robotics</p><h3>LVAD Driveline Anchor &amp; Monitoring</h3><p>Exploring driveline stabilization and monitoring.</p><details class="project-details"><summary>Project focus</summary><p>Driveline anchoring, sensor integration and monitoring concepts.</p></details></div>
+        </article>
+        <article class="project-card">
+          <div class="photo-slot contain" data-image="assets/assistive.png" data-alt="Assistive Technology project rendering"><span class="placeholder"><span class="picture-icon"></span>Project rendering or photo<small>assistive.png</small></span></div>
+          <div class="project-body"><p class="eyebrow">Assistive Technology</p><h3>Pressure Injury Prevention Cushion</h3><p>Exploring pressure monitoring and adaptive support.</p><details class="project-details"><summary>Project focus</summary><p>Pressure distribution, sensing arrays and adaptive cushion support.</p></details></div>
+        </article>
+      </div>
+      <p class="project-note">Student engineering concepts in development.</p>
+      <div class="gallery-grid">
+        <div class="photo-slot" data-image="assets/project-gallery-1.jpg" data-alt="Student project work"><span class="placeholder"><span class="picture-icon"></span>Project progress photo<small>project-gallery-1.jpg</small></span></div>
+        <div class="photo-slot" data-image="assets/project-gallery-2.jpg" data-alt="Students prototyping"><span class="placeholder"><span class="picture-icon"></span>Prototyping photo<small>project-gallery-2.jpg</small></span></div>
+        <div class="photo-slot" data-image="assets/project-gallery-3.jpg" data-alt="Technical design review"><span class="placeholder"><span class="picture-icon"></span>Design review photo<small>project-gallery-3.jpg</small></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section team" id="team">
+    <div class="container"><p class="eyebrow">Our team</p><h2>Built by students.</h2><p class="section-intro">Meet the people behind our projects, technical leadership and club initiatives.</p>
+      <div class="team-layout">
+        <div><div class="photo-slot photo-wide" data-image="assets/board-team.jpg" data-alt="Biomedical Design executive board"><span class="placeholder"><span class="picture-icon"></span>Executive board group photo<small>board-team.jpg</small></span></div><p class="photo-caption">Executive board</p></div>
+        <div class="headshots">
+          <div><div class="photo-slot" data-image="assets/team-1.jpg" data-alt="Club leadership portrait"><span class="placeholder"><span class="picture-icon"></span>Headshot<small>team-1.jpg</small></span></div><p class="photo-caption">Name · Role</p></div>
+          <div><div class="photo-slot" data-image="assets/team-2.jpg" data-alt="Club leadership portrait"><span class="placeholder"><span class="picture-icon"></span>Headshot<small>team-2.jpg</small></span></div><p class="photo-caption">Name · Role</p></div>
+          <div><div class="photo-slot" data-image="assets/team-3.jpg" data-alt="Club leadership portrait"><span class="placeholder"><span class="picture-icon"></span>Headshot<small>team-3.jpg</small></span></div><p class="photo-caption">Name · Role</p></div>
+          <div><div class="photo-slot" data-image="assets/team-4.jpg" data-alt="Club leadership portrait"><span class="placeholder"><span class="picture-icon"></span>Headshot<small>team-4.jpg</small></span></div><p class="photo-caption">Name · Role</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section events" id="events">
+    <div class="container"><p class="eyebrow">Events &amp; community</p><h2>Beyond our projects.</h2><p class="section-intro">Technical workshops, industry networking, guest speakers and professional development.</p>
+      <div class="poster-grid">
+        <article class="poster-card"><div class="photo-slot photo-portrait contain" data-image="assets/event-1.png" data-alt="Student organization event poster"><span class="placeholder"><span class="picture-icon"></span>Your event poster<small>event-1.png</small></span></div><h3>General meetings</h3></article>
+        <article class="poster-card"><div class="photo-slot photo-portrait contain" data-image="assets/event-2.png" data-alt="Technical workshop poster"><span class="placeholder"><span class="picture-icon"></span>Your workshop graphic<small>event-2.png</small></span></div><h3>Workshops</h3></article>
+        <article class="poster-card"><div class="photo-slot photo-portrait contain" data-image="assets/event-3.png" data-alt="Industry guest speaker poster"><span class="placeholder"><span class="picture-icon"></span>Your speaker graphic<small>event-3.png</small></span></div><h3>Industry engagement</h3></article>
+      </div>
+    </div>
+  </section>
+  <section class="section sponsors" id="sponsors">
+    <div class="container">
+      <div class="split">
+        <div><p class="eyebrow">Corporate partnerships</p><h2>Support the next generation of innovators.</h2><p class="section-intro">Your support helps students develop practical engineering skills and move their project concepts toward prototypes.</p>
+          <ul class="support-list"><li>Financial contributions</li><li>Electronic components</li><li>Prototyping materials</li><li>Engineering equipment</li><li>Software &amp; licensing</li><li>Manufacturing services</li></ul>
+          <div class="actions"><a class="button button-light" href="#contact">Get in touch</a></div>
+        </div>
+        <div class="photo-slot contain" data-image="assets/sponsorship-packet.png" data-alt="Biomedical Design corporate sponsorship packet"><span class="placeholder"><span class="picture-icon"></span>Corporate sponsorship packet cover<small>sponsorship-packet.png</small></span></div>
+      </div>
+      <p class="partners-title">Sponsor logo space</p>
+      <div class="logo-grid">
+        <div class="photo-slot photo-logo contain" data-image="assets/sponsor-1.png" data-alt="Sponsor logo"><span class="placeholder">Sponsor logo<small>sponsor-1.png</small></span></div>
+        <div class="photo-slot photo-logo contain" data-image="assets/sponsor-2.png" data-alt="Sponsor logo"><span class="placeholder">Sponsor logo<small>sponsor-2.png</small></span></div>
+        <div class="photo-slot photo-logo contain" data-image="assets/sponsor-3.png" data-alt="Sponsor logo"><span class="placeholder">Sponsor logo<small>sponsor-3.png</small></span></div>
+        <div class="photo-slot photo-logo contain" data-image="assets/sponsor-4.png" data-alt="Sponsor logo"><span class="placeholder">Sponsor logo<small>sponsor-4.png</small></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section contact" id="contact">
+    <div class="container"><p class="eyebrow">Get involved</p><h2>Build with us.</h2><p class="section-intro">Connect with our student organization at Cal Poly Pomona.</p><div class="actions"><a class="button" href="https://mybar.cpp.edu/">Visit myBAR</a></div><!-- Add your official email, socials and membership link here. --></div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><p><strong>Biomedical Design</strong><br>Cal Poly Pomona</p><a href="#home">Back to top</a></div></footer>
+<script>
+  const menu = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#navigation');
+  const closeMenu = () => {
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Open navigation');
+    nav.classList.remove('is-open');
+  };
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') === 'true';
+    if (open) closeMenu();
+    else {
+      menu.setAttribute('aria-expanded','true');
+      menu.setAttribute('aria-label','Close navigation');
+      nav.classList.add('is-open');
+    }
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  // Images you upload to assets/ automatically replace their matching placeholders.
+  // Missing images keep the placeholder visible instead of displaying broken icons.
+  document.querySelectorAll('[data-image]').forEach(slot => {
+    const img = new Image();
+    img.alt = slot.dataset.alt || '';
+    img.onload = () => {
+      slot.querySelector('.placeholder')?.remove();
+      slot.classList.add('has-image');
+      slot.appendChild(img);
+    };
+    img.src = slot.dataset.image;
+  });
+</script>
 </body>
 </html>

@@ -3,72 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biomedical Design at Cal Poly Pomona.">
   <title>CPP Biomedical Design</title>
-  <meta name="description" content="Biomedical Design student organization at Cal Poly Pomona.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <!-- Insert your logo here. -->
-    <a class="site-name" href="#home">CPP Biomedical Design</a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#sponsors">Sponsors</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <!-- Replace this text with your club logo whenever ready. -->
+        <span class="brand-mark">BD</span>
+        <span>Biomedical Design<small>Cal Poly Pomona</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#events">Events</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#contact" class="nav-contact">Get involved</a>
+      </nav>
+    </div>
   </header>
   <main>
-    <section id="home">
-      <h1>Cal Poly Pomona Biomedical Design</h1>
-      <!-- Add hero image and homepage introduction. -->
-      <p>Empower interdisciplinary innovation.</p>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Cal Poly Pomona · Biomedical Design</p>
+        <h1>Engineering for<br>a healthier <em>future.</em></h1>
+        <p class="hero-copy">An interdisciplinary, student-led organization exploring unmet healthcare needs through research, engineering and hands-on design.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore our projects</a>
+          <a class="button button-secondary" href="#sponsors">Partner with us</a>
+        </div>
+      </div>
+      <!-- No generated images. Add your own original team photo here later. -->
     </section>
-    <section id="about">
-      <h2>About Us</h2>
-      <!-- Add mission, history, and organization photo. -->
+    <section class="section about" id="about">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>Where engineering meets healthcare.</h2>
+        </div>
+        <div>
+          <p>We bring students from different disciplines together to develop biomedical engineering concepts, conduct technical design reviews and build prototypes.</p>
+          <!-- Add your mission statement and founding story here. -->
+        </div>
+      </div>
     </section>
-    <section id="projects">
-      <h2>Projects</h2>
-      <article>
-        <h3>Wearable Devices</h3>
-        <!-- Add project description, photographs, and links. -->
-      </article>
-      <article>
-        <h3>Medical Robotics</h3>
-        <!-- Add project description, photographs, and links. -->
-      </article>
-      <article>
-        <h3>Assistive Technology</h3>
-        <!-- Add project description, photographs, and links. -->
-      </article>
+    <section class="section projects" id="projects">
+      <div class="container">
+        <p class="eyebrow">Our projects</p>
+        <h2>Three teams.<br>One shared mission.</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">Wearable Devices</div>
+            <div class="project-body">
+              <h3>Inflatable Fall Protection Vest</h3>
+              <p>Exploring wearable fall detection and protection.</p>
+              <!-- Add your own project image and updates. -->
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">Medical Robotics</div>
+            <div class="project-body">
+              <h3>LVAD Driveline Anchor &amp; Monitoring</h3>
+              <p>Exploring driveline stabilization and monitoring.</p>
+              <!-- Add your own project image and updates. -->
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">Assistive Technology</div>
+            <div class="project-body">
+              <h3>Pressure Injury Prevention Cushion</h3>
+              <p>Exploring pressure monitoring and adaptive support.</p>
+              <!-- Add your own project image and updates. -->
+            </div>
+          </article>
+        </div>
+        <p class="project-note">Student engineering concepts in development.</p>
+      </div>
     </section>
-    <section id="team">
-      <h2>Our Team</h2>
-      <!-- Add board members, technical leads, and faculty advisor. -->
+    <section class="section" id="team">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Our team</p>
+          <h2>Built by students.</h2>
+        </div>
+        <div>
+          <p>Our executive board, technical leads and members work across disciplines.</p>
+          <p class="muted">Leadership information coming soon.</p>
+          <!-- Add names, roles, and headshots here. -->
+        </div>
+      </div>
     </section>
-    <section id="events">
-      <h2>Events</h2>
-      <!-- Add calendar, workshops, and upcoming meetings. -->
+    <section class="section events" id="events">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Events</p>
+          <h2>Beyond our projects.</h2>
+        </div>
+        <div>
+          <ul class="event-list">
+            <li>Technical workshops</li>
+            <li>Industry networking</li>
+            <li>Guest speakers &amp; professional development</li>
+          </ul>
+          <!-- Add upcoming dates and meeting details here. -->
+        </div>
+      </div>
     </section>
-    <section id="sponsors">
-      <h2>Corporate Partnerships</h2>
-      <!-- Add sponsor logos, sponsorship tiers, packet, and contribution information. -->
+    <section class="section sponsors" id="sponsors">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Corporate partnerships</p>
+          <h2>Support student innovation.</h2>
+        </div>
+        <div>
+          <p>Support our teams through financial contributions, materials, electronic components, equipment, software or manufacturing services.</p>
+          <a class="button button-light" href="#contact">Get in touch</a>
+          <!-- Add your finalized sponsorship tiers and packet here. -->
+        </div>
+      </div>
     </section>
-    <section id="contact">
-      <h2>Contact &amp; Get Involved</h2>
-      <!-- Add the official email, membership form, and social media links. -->
-      <p><a href="https://mybar.cpp.edu/">Visit myBAR</a></p>
+    <section class="section contact" id="contact">
+      <div class="container">
+        <p class="eyebrow">Get involved</p>
+        <h2>Build with us.</h2>
+        <p>Learn more about student organizations and getting involved at Cal Poly Pomona.</p>
+        <a class="button button-dark" href="https://mybar.cpp.edu/">Visit myBAR</a>
+        <!-- Replace or supplement with your official club membership form and email. -->
+      </div>
     </section>
   </main>
   <footer>
-    <p>Cal Poly Pomona Biomedical Design</p>
-    <!-- Add contact information and social links. -->
+    <div class="container footer-inner">
+      <p><strong>Biomedical Design</strong><br>Cal Poly Pomona</p>
+      <a href="#home">Back to top</a>
+    </div>
   </footer>
+  <script>
+    const menu = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('#navigation');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      menu.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Open navigation');
+      nav.classList.remove('is-open');
+    }));
+  </script>
 </body>
 </html>
